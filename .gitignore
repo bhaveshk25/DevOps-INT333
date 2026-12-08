@@ -1,0 +1,35 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+
+# Ansible
+*.retry
+.vault_pass*
+
+# Vagrant & VMs
+.vagrant/
+*.box
+*.ova
+*.vdi
+
+# Secrets & Keys
+*.pem
+*.key
+*.crt
+.env
+.env.*
+
+# Logs
+*.log

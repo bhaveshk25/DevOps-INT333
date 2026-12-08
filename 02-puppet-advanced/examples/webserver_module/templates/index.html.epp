@@ -1,0 +1,18 @@
+<%- | String $app_env | -%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>INT333 Puppet Web Node</title>
+</head>
+<body>
+  <h1>Provisioned via Puppet</h1>
+  <ul>
+    <li><strong>Environment:</strong> <%= $app_env %></li>
+    <li><strong>Hostname:</strong> <%= $facts['networking']['hostname'] %></li>
+    <li><strong>OS:</strong> <%= $facts['os']['name'] %> <%= $facts['os']['release']['major'] %></li>
+    <li><strong>IP Address:</strong> <%= $facts['networking']['ip'] %></li>
+    <li><strong>CPU Cores:</strong> <%= $facts['processors']['count'] %></li>
+  </ul>
+</body>
+</html>

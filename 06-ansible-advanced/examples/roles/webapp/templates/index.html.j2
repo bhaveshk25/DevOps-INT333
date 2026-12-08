@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>INT333 Ansible Deployment</title>
+</head>
+<body>
+  <h1>Deployed with Ansible</h1>
+  <p><strong>Environment:</strong> {{ app_env }}</p>
+  <p><strong>Host:</strong> {{ ansible_facts['hostname'] }}</p>
+  <p><strong>OS:</strong> {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</p>
+</body>
+</html>

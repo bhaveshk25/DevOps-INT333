@@ -1,0 +1,23 @@
+---
+- name: Deploy INT333 Nginx Web Application
+  hosts: "{{ target_hosts | default('webservers') }}"
+  become: true
+  gather_facts: true
+
+  vars:
+    app_env: "lab"
+    http_port: 80
+
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
+  roles:
+    - role: webapp
+      tags: ["deploy", "webapp"]
+
+  post_tasks:
+    - name: Verify local HTTP endpoint responds with 200 OK
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ http_port }}"
+        status_code: 200
+      tags: ["verify"]
